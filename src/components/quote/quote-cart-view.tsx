@@ -7,8 +7,12 @@ import { useQuoteCart } from "@/contexts/quote-cart-context";
 import { showFormErrorAlert, showFormSuccessAlert } from "@/lib/form-feedback";
 import { routes } from "@/lib/routes";
 
+const REQUESTER_KINDS = ["Particular", "Proveedor"] as const;
+type RequesterKind = (typeof REQUESTER_KINDS)[number];
+
 export function QuoteCartView() {
   const { items, setQuantity, removeProduct, clearCart } = useQuoteCart();
+  const [requesterKind, setRequesterKind] = useState<RequesterKind | "">("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -17,6 +21,10 @@ export function QuoteCartView() {
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
 
+    if (requesterKind !== "Particular" && requesterKind !== "Proveedor") {
+      await showFormErrorAlert("Selecciona si cotizas como particular o proveedor", "Revisa tus datos");
+      return;
+    }
     if (!name.trim()) {
       await showFormErrorAlert("El nombre es obligatorio", "Revisa tus datos");
       return;
@@ -36,7 +44,7 @@ export function QuoteCartView() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          customerName: name.trim(),
+          customerName: `${requesterKind} - ${name.trim()}`,
           email: email.trim() || null,
           phone: phone.trim() || null,
           lines: items.map((item) => ({
@@ -53,6 +61,7 @@ export function QuoteCartView() {
       }
 
       clearCart();
+      setRequesterKind("");
       setName("");
       setEmail("");
       setPhone("");
@@ -159,6 +168,26 @@ export function QuoteCartView() {
         <p className="text-xs text-text-muted">
           Nombre obligatorio. Indica correo o celular (al menos uno).
         </p>
+
+        <div>
+          <label htmlFor="cotizas-como" className="mb-1 block text-sm font-medium">
+            ¿Cotizas como? *
+          </label>
+          <select
+            id="cotizas-como"
+            required
+            value={requesterKind}
+            onChange={(e) => setRequesterKind(e.target.value as RequesterKind | "")}
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+          >
+            <option value="">Selecciona una opción</option>
+            {REQUESTER_KINDS.map((kind) => (
+              <option key={kind} value={kind}>
+                {kind}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div>
           <label className="mb-1 block text-sm font-medium">Nombre *</label>
