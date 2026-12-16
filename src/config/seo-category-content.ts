@@ -74,7 +74,7 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
     h1: "Material de curación",
     h1Override: "Material de curación",
     h2: ["Gasas estériles, vendas y material de curación"],
-    introHtml: `<p>Tenemos gasas, rollos de gasa, vendas elásticas Protec, compresas y tela adhesiva de seda, por pieza o por caja. Cotiza por WhatsApp 662 450 1230 o visítanos en C. Benito Juárez 179, Col. Constitución.</p><p>Estas fichas detallan medida y presentación:</p>${linkedList([
+    introHtml: `<p>Tenemos gasas, rollos de gasa, vendas elásticas Protec, compresas y tela adhesiva de seda, por pieza o por caja. Cotiza o visítanos en C. Benito Juárez 179, Col. Constitución.</p><p>Estas fichas detallan medida y presentación:</p>${linkedList([
       ...vendas,
       ...telas,
       ["compresa-no-esteril-protec-45-45-cm", "compresa de vientre Protec 45 × 45 cm"],
@@ -113,15 +113,15 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
       {
         question: "¿Dónde están?",
         answer: [
-          "C. Benito Juárez 179, Col. Constitución, Hermosillo. También por WhatsApp 662 450 1230.",
+          "C. Benito Juárez 179, Col. Constitución, Hermosillo.",
         ],
       },
     ],
   },
   "ortopedia-y-soportes": {
-    metaTitle: "Tienda de ortopedia en Hermosillo: soportes Daonsa | Promacson",
+    metaTitle: "Tiendas de ortopedia en Hermosillo | Promacson Tienda",
     metaDescription:
-      "Tienda de ortopedia en Hermosillo: cabestrillo, collar cervical, férula de muñeca, inmovilizador de hombro y más soportes Daonsa. C. Benito Juárez 179, Col. Constitución.",
+      "Aparatos ortopédicos y soportes Daonsa en Hermosillo: férulas, collarines, cabestrillos y estoquinete en varias tallas. Visítanos en C. Benito Juárez 179.",
     h1: "Ortopedia y soportes",
     h1Override: "Tienda de ortopedia",
     h2: ["Soportes ortopédicos Daonsa"],
@@ -160,7 +160,7 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
     h1: "Antisépticos y desinfectantes",
     h1Override: "Antisépticos y desinfectantes",
     h2: ["Antisépticos y desinfectantes disponibles"],
-    introHtml: `<p>Yodopovidona Dermodine en solución y espuma, alcohol etílico, agua oxigenada y gel antiséptico, de 60 ml a 1 litro. Cotiza por WhatsApp 662 450 1230 o visítanos en la tienda.</p>`,
+    introHtml: `<p>Yodopovidona Dermodine en solución y espuma, alcohol etílico, agua oxigenada y gel antiséptico, de 60 ml a 1 litro. Cotiza o visítanos en la tienda.</p>`,
     faq: [
       {
         question: "¿Qué presentaciones de Dermodine hay?",
@@ -181,7 +181,7 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
       {
         question: "¿Dónde están?",
         answer: [
-          "C. Benito Juárez 179, Col. Constitución, Hermosillo. También por WhatsApp 662 450 1230.",
+          "C. Benito Juárez 179, Col. Constitución, Hermosillo.",
         ],
       },
     ],
@@ -234,20 +234,20 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
     h1: "Medias antiembólicas",
     h1Override: "Medias antiembólicas",
     h2: ["Medias antiembólicas Protec"],
-    introHtml: `<p>Las medias antiembólicas Protec tienen compresión graduada y son libres de látex. Las hay a la rodilla o al muslo, en tallas CH, M y G, y cada bolsa trae un par. Son las que más se piden para el posquirúrgico y la estancia hospitalaria. Te ayudamos con la talla por WhatsApp (662 450 1230) o en la tienda.</p><ul><li>${a(cat("medias-de-compresion"), "Medias de compresión Jobst")}</li><li>${a(guideMedias, "Cómo elegir medias de compresión")}</li></ul>`,
+    introHtml: `<p>Las medias antiembólicas Protec tienen compresión graduada y son libres de látex. Las hay a la rodilla o al muslo, en tallas CH, M y G, y cada bolsa trae un par. Son para el posquirúrgico y la estancia hospitalaria. Si tienes dudas con la talla, escríbenos o visítanos en la tienda.</p><ul><li>${a(cat("medias-de-compresion"), "Medias de compresión Jobst")}</li><li>${a(guideMedias, "Cómo elegir medias de compresión")}</li></ul>`,
     faq: [
       {
         question: "¿Cuál es la diferencia con las medias de compresión?",
         answer: [
           "Las antiembólicas son para pacientes en reposo, sobre todo en el posquirúrgico y la estancia hospitalaria. Las ",
           { href: cat("medias-de-compresion"), label: "medias de compresión" },
-          " Jobst Relief y Sport son para el uso diario, en 15-20 y 20-30 mmHg.",
+          " Jobst (Relief, UltraSheer y Sport) son para el uso diario, en 15-20 y 20-30 mmHg según la línea.",
         ],
       },
       {
         question: "¿Cómo elijo la talla?",
         answer: [
-          "Están en tallas CH, M y G. Te ayudamos a elegirla por WhatsApp (662 450 1230) o en la tienda.",
+          "Están en tallas CH, M y G. Si tienes dudas, escríbenos o visítanos en la tienda.",
         ],
       },
       {
@@ -267,7 +267,7 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
     h1: "Equipo médico: guantes, jeringas y cubrebocas",
     h1Override: "Equipo médico",
     h2: ["Guantes de nitrilo y de látex para exploración", "Jeringas con aguja y cubrebocas"],
-    introHtml: `<p>Equipo médico para consultorio y casa con marcas reconocidas: guantes de exploración de nitrilo y de látex, cubrebocas, jeringas con aguja y termómetro digital. Cotiza por WhatsApp 662 450 1230 o visítanos en C. Benito Juárez 179.</p><p>Si además necesitas curación, revisa ${a(cat("material-de-curacion"), "material de curación")} y ${a(cat("antisepticos-y-desinfectantes"), "antisépticos y desinfectantes")}.</p>`,
+    introHtml: `<p>Equipo médico para consultorio y casa con marcas reconocidas: guantes de exploración de nitrilo y de látex, cubrebocas, jeringas con aguja y termómetro digital. Cotiza o visítanos en C. Benito Juárez 179.</p><p>Si además necesitas curación, revisa ${a(cat("material-de-curacion"), "material de curación")} y ${a(cat("antisepticos-y-desinfectantes"), "antisépticos y desinfectantes")}.</p>`,
     faq: [
       {
         question: "¿Qué equipo médico tienen?",
@@ -282,7 +282,7 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
       {
         question: "¿Dónde están?",
         answer: [
-          "C. Benito Juárez 179, Col. Constitución, Hermosillo. Escríbenos al WhatsApp 662 450 1230 o visítanos.",
+          "C. Benito Juárez 179, Col. Constitución, Hermosillo.",
         ],
       },
     ],
@@ -294,7 +294,7 @@ export const categorySeoFallbacks: Record<string, CategorySeoFallback> = {
     h1: "Cuidado avanzado de heridas",
     h1Override: "Cuidado avanzado de heridas",
     h2: ["Apósitos y fijación para heridas"],
-    introHtml: `<p>Tenemos apósitos de alginato de calcio Cutimed Alginate, espuma con silicona Cutimed Siltec, apósitos Cutimed Sorbact, apósitos transparentes Protec con clorhexidina (CHG) al 2%, fijación Hypafix y antisépticos Dermodine. Hay varias medidas y se venden por pieza o por caja. Cotiza por WhatsApp 662 450 1230 o visítanos en la tienda.</p><p>También puedes ver ${a(cat("antisepticos-y-desinfectantes"), "antisépticos y desinfectantes")}.</p><p>Apósitos transparentes CHG:</p>${linkedList(chg)}`,
+    introHtml: `<p>Tenemos apósitos de alginato de calcio Cutimed Alginate, espuma con silicona Cutimed Siltec, apósitos Cutimed Sorbact, apósitos transparentes Protec con clorhexidina (CHG) al 2%, fijación Hypafix y antisépticos Dermodine. Hay varias medidas y se venden por pieza o por caja. Cotiza o visítanos en la tienda.</p><p>También puedes ver ${a(cat("antisepticos-y-desinfectantes"), "antisépticos y desinfectantes")}.</p><p>Apósitos transparentes CHG:</p>${linkedList(chg)}`,
     faq: [
       {
         question: "¿Qué es un apósito de alginato?",

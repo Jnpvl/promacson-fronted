@@ -33,7 +33,7 @@ export const guides: GuideEntry[] = [
       {
         paragraphs: [
           [
-            "En Promacson Tienda, en Hermosillo, las medias de compresión Jobst se venden por par: cada caja trae un par. Esta guía resume cómo elegir la compresión (15-20 o 20-30 mmHg), la talla y la longitud. La línea Relief es para el uso diario y la línea Sport tiene un tejido pensado para la actividad física.",
+            "En Promacson Tienda, en Hermosillo, las medias de compresión Jobst se venden por par: cada caja trae un par. Esta guía resume cómo elegir la compresión (15-20 o 20-30 mmHg), la talla y la longitud. La línea Relief es para el uso diario, UltraSheer es de tejido ligero y translúcido, con apariencia de media de vestir, y la línea Sport tiene un tejido pensado para la actividad física.",
           ],
         ],
       },
@@ -41,7 +41,7 @@ export const guides: GuideEntry[] = [
         heading: "15-20 o 20-30 mmHg",
         paragraphs: [
           [
-            "15-20 es compresión ligera y 20-30 es moderada. Relief y Sport están en esos dos niveles. La compresión es graduada: más firme en el tobillo y menor hacia arriba.",
+            "15-20 es compresión ligera y 20-30 es moderada. Relief y Sport están en esos dos niveles; UltraSheer, en 15-20. La compresión es graduada: más firme en el tobillo y menor hacia arriba.",
           ],
         ],
       },
@@ -54,10 +54,10 @@ export const guides: GuideEntry[] = [
         ],
       },
       {
-        heading: "Relief o Sport",
+        heading: "Relief, UltraSheer o Sport",
         paragraphs: [
           [
-            "Las dos tienen la misma compresión graduada. Sport tiene tejido y diseño deportivo. Relief es la línea para el uso diario, a la rodilla o al muslo, con punta abierta o cerrada.",
+            "Las tres tienen la misma compresión graduada. Sport tiene tejido y diseño deportivo. Relief es la línea para el uso diario, a la rodilla o al muslo, con punta abierta o cerrada. UltraSheer es de tejido ligero y translúcido, a la rodilla.",
           ],
         ],
       },

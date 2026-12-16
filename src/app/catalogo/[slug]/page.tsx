@@ -30,8 +30,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return withCanonical(routes.catalog, { title: "Categoría" });
 
   const fallback = categorySeoFallbacks[slug];
-  const title = category.metaTitle?.trim() || fallback?.metaTitle || category.seoTitle || category.name;
+  // Ortopedia: el title y la meta aprobados viven en el fallback. El admin
+  // todavía tiene el texto anterior; si gana, el <title> no cambia.
+  const codeMeta = slug === "ortopedia-y-soportes" ? fallback : undefined;
+  const title =
+    codeMeta?.metaTitle?.trim() ||
+    category.metaTitle?.trim() ||
+    fallback?.metaTitle ||
+    category.seoTitle ||
+    category.name;
   const description =
+    codeMeta?.metaDescription?.trim() ||
     category.metaDescription?.trim() ||
     fallback?.metaDescription ||
     category.seoDescription ||

@@ -29,7 +29,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "¿Tienen medias de compresión?",
     answer: [
-      "Sí: Jobst Relief y Sport en 15-20 y 20-30 mmHg (caja con un par) y antiembólicas Protec (bolsa con un par).",
+      "Sí: Jobst Relief, UltraSheer y Sport, en 15-20 y 20-30 mmHg según la línea (caja con un par), y antiembólicas Protec (bolsa con un par).",
     ],
   },
   {
