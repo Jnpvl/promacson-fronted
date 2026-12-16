@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const apiUrl =
   process.env.API_URL?.trim() ||
   process.env.NEXT_PUBLIC_API_URL?.trim() ||
-  "https://jp-enterprise.tail5cbc3e.ts.net";
+  (process.env.NODE_ENV === "development" ? "http://localhost:4000" : undefined);
 
 function uploadRemotePattern(url: string): {
   protocol: "http" | "https";
@@ -23,7 +23,7 @@ function uploadRemotePattern(url: string): {
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [uploadRemotePattern(apiUrl)],
+    remotePatterns: apiUrl ? [uploadRemotePattern(apiUrl)] : [],
     minimumCacheTTL: 60,
   },
   async headers() {
@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    if (!apiUrl) return [];
     return [
       {
         source: "/uploads/:path*",

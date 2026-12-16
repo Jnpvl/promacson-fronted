@@ -8,7 +8,7 @@ const knownBrands = ["Protec", "Daonsa", "Jobst", "Cutimed", "Hypafix", "Dermodi
 
 type BreadcrumbItem = { name: string; item: string };
 
-function absoluteUrl(path: string): string {
+export function absoluteUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
   return `${siteOrigin}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -187,5 +187,41 @@ export function buildCategoryCollectionJsonLd(
         url: absoluteUrl(routes.product(product.slug)),
       })),
     },
+  };
+}
+
+export function storeRef(): { "@id": string } {
+  return { "@id": `${siteOrigin}/#store` };
+}
+
+export function buildPageJsonLd(options: {
+  type: "WebPage" | "CollectionPage";
+  path: string;
+  name: string;
+  description?: string;
+  breadcrumbs: BreadcrumbItem[];
+  extraPageProps?: Record<string, unknown>;
+  extraNodes?: Record<string, unknown>[];
+}): Record<string, unknown> {
+  const pageUrl = absoluteUrl(options.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": options.type,
+        "@id": `${pageUrl}#page`,
+        url: pageUrl,
+        name: options.name,
+        description: options.description,
+        inLanguage: "es-MX",
+        isPartOf: { "@id": `${siteOrigin}/#website` },
+        about: storeRef(),
+        ...options.extraPageProps,
+      },
+      buildBreadcrumbNode(options.breadcrumbs),
+      ...(options.extraNodes ?? []),
+    ].map((node) =>
+      Object.fromEntries(Object.entries(node).filter(([, value]) => value !== undefined)),
+    ),
   };
 }
