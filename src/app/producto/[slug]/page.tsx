@@ -67,6 +67,7 @@ export default async function ProductoPdpPage({ params }: Props) {
 
   return (
     <>
+      <meta property="og:type" content="product" />
       {productJsonLd ? (
         <script
           type="application/ld+json"

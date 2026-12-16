@@ -4,7 +4,10 @@ import { siteConfig } from "@/config/site";
 export type PageSeoOptions = {
   /** Imagen para Open Graph / Twitter (URL absoluta o ruta `/…`). */
   image?: string | null;
-  /** Product is not in Next's Open Graph union; emit it through `other`. */
+  /**
+   * `product` no existe en la unión de Open Graph de Next (lanza error al renderizar),
+   * así que la página emite `<meta property="og:type">` ella misma y aquí solo se omite `website`.
+   */
   openGraphType?: "product";
 };
 
@@ -70,7 +73,6 @@ export function withCanonical(
   return {
     ...metadata,
     ...(pageTitle !== metadata.title ? { title: pageTitle } : {}),
-    ...(isProduct ? { other: { ...metadata.other, "og:type": "product" } } : {}),
     alternates: {
       ...alternates,
       canonical,
