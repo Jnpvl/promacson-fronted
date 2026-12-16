@@ -140,9 +140,8 @@ export function buildFaqJsonLd(items: { question: string; answer: string }[]): R
   };
 }
 
-export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, unknown> {
+export function buildBreadcrumbNode(items: BreadcrumbItem[]): Record<string, unknown> {
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((entry, index) => ({
       "@type": "ListItem",
@@ -151,6 +150,10 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, u
       item: absoluteUrl(entry.item),
     })),
   };
+}
+
+export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, unknown> {
+  return { "@context": "https://schema.org", ...buildBreadcrumbNode(items) };
 }
 
 export function homeBreadcrumb(): BreadcrumbItem {

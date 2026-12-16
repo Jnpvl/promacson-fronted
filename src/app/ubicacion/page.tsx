@@ -8,6 +8,8 @@ import { getSiteContact } from "@/lib/site-contact";
 import { mailtoHref, whatsappHref } from "@/lib/site-contact-utils";
 import { routes } from "@/lib/routes";
 import { withCanonical } from "@/lib/seo-metadata";
+import { buildStoreNode } from "@/lib/home-jsonld";
+import { buildBreadcrumbNode, homeBreadcrumb } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = withCanonical(routes.location, {
   title: "Tienda de insumos médicos en Col. Constitución, Hermosillo | Promacson",
@@ -24,7 +26,17 @@ export default async function UbicacionPage() {
   const hours = storeNap.hoursDisplay;
   const phoneHrefValue = `tel:${storeNap.telephoneE164}`;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildStoreNode(),
+      buildBreadcrumbNode([homeBreadcrumb(), { name: "Ubicación", item: routes.location }]),
+    ],
+  };
+
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <SiteShell>
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
         <PageHeader
@@ -162,5 +174,6 @@ export default async function UbicacionPage() {
         </section>
       </div>
     </SiteShell>
+    </>
   );
 }
