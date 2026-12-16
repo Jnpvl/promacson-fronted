@@ -6,17 +6,43 @@ import { catalogLines } from "@/content/catalog-lines";
 import { routes } from "@/lib/routes";
 import { getCategories } from "@/lib/services/categories.service";
 import { withCanonical } from "@/lib/seo-metadata";
+import { absoluteUrl, buildPageJsonLd, catalogBreadcrumb, homeBreadcrumb } from "@/lib/seo-jsonld";
+
+const pageTitle = "Tienda médica en Hermosillo: catálogo";
+const pageDescription =
+  "Tienda médica en Hermosillo: catálogo de insumos médicos, material de curación, apósitos Cutimed, medias Jobst y ortopedia. Visítanos en C. Benito Juárez 179.";
 
 export const metadata: Metadata = withCanonical(routes.catalog, {
-  title: "Tienda médica en Hermosillo: catálogo",
-  description:
-    "Tienda médica en Hermosillo: catálogo de insumos médicos, material de curación, apósitos Cutimed, medias Jobst y ortopedia. Visítanos en C. Benito Juárez 179.",
+  title: pageTitle,
+  description: pageDescription,
 });
 
 export default async function CatalogoPage() {
   const categories = await getCategories();
 
+  const jsonLd = buildPageJsonLd({
+    type: "CollectionPage",
+    path: routes.catalog,
+    name: pageTitle,
+    description: pageDescription,
+    breadcrumbs: [homeBreadcrumb(), catalogBreadcrumb()],
+    extraPageProps: categories.length === 0 ? undefined : {
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: categories.length,
+        itemListElement: categories.map((category, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: category.name,
+          url: absoluteUrl(routes.category(category.slug)),
+        })),
+      },
+    },
+  });
+
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <SiteShell>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <header className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -48,5 +74,6 @@ export default async function CatalogoPage() {
         )}
       </div>
     </SiteShell>
+    </>
   );
 }

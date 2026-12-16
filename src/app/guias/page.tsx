@@ -9,7 +9,7 @@ import { withCanonical } from "@/lib/seo-metadata";
 export const metadata: Metadata = withCanonical(routes.guides, {
   title: "Guías de insumos médicos",
   description:
-    "Guías de Promacson Tienda para elegir medias de compresión, talla y mmHg. Visítanos en Hermosillo o cotiza por WhatsApp.",
+    "Guías de Promacson Tienda para elegir medias de compresión: talla, mmHg y largo a la rodilla o al muslo. Te ayudamos en Hermosillo.",
 });
 
 export default function GuiasPage() {

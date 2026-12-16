@@ -13,6 +13,7 @@ import { sanitizeSeoHtml } from "../src/lib/seo-html";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
+  buildPageJsonLd,
   buildProductJsonLd,
   catalogBreadcrumb,
   homeBreadcrumb,
@@ -213,6 +214,25 @@ assert(
   variantGroupId("protec-tela-adhesiva-seda-5cm-10m") === variantGroupId("tela-adhesiva-de-seda-protec-1-25-cm-x-5-m"),
   "las telas de seda no quedaron en el mismo grupo",
 );
+
+const catalogPage = asRecord(
+  buildPageJsonLd({
+    type: "CollectionPage",
+    path: routes.catalog,
+    name: "Catálogo",
+    breadcrumbs: [homeBreadcrumb(), catalogBreadcrumb()],
+    extraPageProps: { mainEntity: { "@type": "ItemList", itemListElement: [] } },
+  }),
+);
+const pageGraph = catalogPage["@graph"] as Record<string, unknown>[];
+assert(Array.isArray(pageGraph) && pageGraph.length === 2, "el grafo de página debe traer página + migas");
+assert(pageGraph[0]["@id"] === "https://promacsontienda.com/catalogo#page", "@id de /catalogo");
+assert(
+  (pageGraph[0].about as { "@id": string })["@id"] === "https://promacsontienda.com/#store",
+  "la página debe referenciar la tienda por @id",
+);
+assert(pageGraph[1]["@type"] === "BreadcrumbList", "falta BreadcrumbList en el grafo de página");
+assert(!JSON.stringify(catalogPage).includes('"@type":"Product"'), "las páginas no deben emitir Product");
 
 if (errors.length) {
   console.error(errors.join("\n"));
