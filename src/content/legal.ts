@@ -12,7 +12,7 @@ export const privacyDoc: LegalDoc = {
         {
           "b": "Última actualización:"
         },
-        " 4 de octubre de 2026"
+        " 30 de diciembre de 2026"
       ]
     },
     {
@@ -31,7 +31,7 @@ export const privacyDoc: LegalDoc = {
     {
       "t": "p",
       "x": [
-        "Este sitio no recopila información personal de forma automática. No utilizamos cookies de rastreo propias, herramientas de analítica ni píxeles publicitarios. Algunos contenidos de terceros, como los mapas de Google, pueden usar sus propias cookies."
+        "En las páginas públicas usamos Microsoft Clarity, que puede utilizar cookies para crear mapas de calor y grabaciones de navegación con el fin de mejorar el sitio. Microsoft recopila y procesa esos datos conforme a su declaración de privacidad (https://privacy.microsoft.com/es-mx/privacystatement). Algunos contenidos de terceros, como los mapas de Google, pueden usar sus propias cookies."
       ]
     },
     {
